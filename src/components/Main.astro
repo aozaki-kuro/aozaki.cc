@@ -34,6 +34,21 @@ rel: 'noopener noreferrer',
 
 const secondaryLinks = [
   {
+name: 'DouYin',
+href: 'https://310.im/dy',
+icon: 'fa6-brands:tiktok',
+rel: 'noopener noreferrer',
+},
+  {
+name: 'Red Note',
+href: 'https://310.im/xhs',
+icon: 'fa6-solid:book-bookmark',
+rel: 'noopener noreferrer',
+},
+] as const
+
+const contactLinks = [
+  {
 name: 'Discord',
 href: 'https://310.im/dc',
 icon: 'fa6-brands:discord',
@@ -187,6 +202,37 @@ rel: 'me noopener noreferrer',
     >
       {
         secondaryLinks.map(item => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel={item.rel}
+            class="
+              group inline-flex items-center gap-1.5 border-b
+              border-(--line-subtle) pb-0.5 transition-[color,border-color]
+              duration-200 ease-snappy
+              hover:border-(--ink-primary) hover:text-(--ink-primary)
+            "
+          >
+            <Icon
+              name={item.icon}
+              class="
+                text-(--ink-icon) transition-colors duration-200 ease-snappy
+                group-hover:text-(--ink-primary)
+              "
+            />
+            <span>{item.name}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="
+      flex flex-wrap items-center justify-center gap-x-5 gap-y-3
+      sm:gap-x-6
+    "
+    >
+      {
+        contactLinks.map(item => (
           <a
             href={item.href}
             target="_blank"
