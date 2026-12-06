@@ -18,8 +18,9 @@ const canonicalUrl = 'https://aozaki.cc'
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
 
     <title>{site}</title>
     <meta name="description" content={description} />
@@ -49,8 +50,9 @@ const canonicalUrl = 'https://aozaki.cc'
     <Analytics />
   </head>
   <body class="
-    relative flex min-h-dvh flex-col bg-white text-neutral-900 antialiased
-    selection:bg-[#6fa8dc]/20
+    relative flex min-h-dvh flex-col bg-(--bg-page) text-(--ink-primary)
+    antialiased
+    selection:bg-[#6fa8dc]/25
   "
   >
     <div

@@ -14,8 +14,9 @@ const site = 'Aozaki'
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
 
     <title>404 · {site}</title>
     <meta name="robots" content="noindex" />
@@ -28,8 +29,9 @@ const site = 'Aozaki'
     <Analytics />
   </head>
   <body class="
-    relative flex min-h-dvh flex-col bg-white text-neutral-900 antialiased
-    selection:bg-[#6fa8dc]/20
+    relative flex min-h-dvh flex-col bg-(--bg-page) text-(--ink-primary)
+    antialiased
+    selection:bg-[#6fa8dc]/25
   "
   >
     <div
@@ -41,28 +43,28 @@ const site = 'Aozaki'
       class="pointer-events-none fixed inset-0 z-0 gallery-veil"
     />
     <main class="
-      relative z-10 mx-auto flex w-full max-w-xl flex-1 animate-enter flex-col
-      items-center justify-center px-6 py-16 text-center
+      relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col items-center
+      justify-center px-6 py-16 text-center
     "
     >
       <h1 class="
-        mb-4 text-4xl/tight font-bold tracking-[-0.03em] text-neutral-900
+        mb-4 text-4xl/tight font-bold tracking-[-0.03em] text-(--ink-primary)
         md:text-5xl/tight
       "
       >
-        <span class="text-[#d4a962]" aria-hidden="true">[</span> 404 <span
-          class="text-[#d4a962]"
+        <span class="text-(--accent-gold)" aria-hidden="true">[</span> 404 <span
+          class="text-(--accent-gold)"
           aria-hidden="true"
-                                                                     >]</span>
+                                                                           >]</span>
       </h1>
-      <p class="mb-6 text-base text-neutral-600">This page doesn't exist.</p>
+      <p class="mb-6 text-base text-(--ink-secondary)">This page doesn't exist.</p>
       <a
         href="/"
         class="
-          inline-flex items-center border-b border-[#d4a962] pb-0.5 text-base
-          text-neutral-900 transition-[color,border-color] duration-200
-          ease-snappy
-          hover:border-neutral-900
+          inline-flex items-center border-b border-(--accent-gold) pb-0.5
+          text-base text-(--ink-primary) transition-[color,border-color]
+          duration-200 ease-snappy
+          hover:border-(--ink-primary)
         "
       >
         Back to {site}
