@@ -1,7 +1,5 @@
 ---
-import { Icon } from 'astro-icon/components'
-
-const iconClass = 'inline-block h-[1em] align-[-0.125em] overflow-visible'
+import Icon from './Icon.astro'
 ---
 
 <main class="
@@ -16,9 +14,9 @@ const iconClass = 'inline-block h-[1em] align-[-0.125em] overflow-visible'
   "
   >
     <img
-      class="rounded-full transition-all duration-100"
-      src="/images/avatar.webp"
-      srcset="/images/avatar-120.webp 1x, /images/avatar.webp 2x"
+      class="rounded-full"
+      src="/images/avatar-240.webp"
+      srcset="/images/avatar-120.webp 1x, /images/avatar-240.webp 2x"
       alt="Aozaki's avatar"
       width="120"
       height="120"
@@ -39,12 +37,8 @@ const iconClass = 'inline-block h-[1em] align-[-0.125em] overflow-visible'
       md:mb-8
     "
     >
-      <Icon name="fa6-solid:stethoscope" class={iconClass} aria-hidden="true" /> Doctor / <Icon
-        name="fa6-solid:heart-pulse"
-        class={iconClass}
-        aria-hidden="true"
-                                                                                          />
-      Cardiologist / <Icon name="fa6-solid:graduation-cap" class={iconClass} aria-hidden="true" /> MD
+      <Icon name="fa6-solid:stethoscope" /> Doctor / <Icon name="fa6-solid:heart-pulse" />
+      Cardiologist / <Icon name="fa6-solid:graduation-cap" /> MD
     </p>
 
     <p class="
@@ -52,23 +46,23 @@ const iconClass = 'inline-block h-[1em] align-[-0.125em] overflow-visible'
       md:mb-8
     "
     >
-      <Icon name="fa6-solid:camera-retro" class={iconClass} aria-hidden="true" /> Photographer /
-      <Icon name="fa6-solid:headphones-simple" class={iconClass} aria-hidden="true" /> Audiophile /
-      <Icon name="fa6-solid:film" class={iconClass} aria-hidden="true" /> Cinephile
+      <Icon name="fa6-solid:camera-retro" /> Photographer /
+      <Icon name="fa6-solid:headphones-simple" /> Audiophile /
+      <Icon name="fa6-solid:film" /> Cinephile
     </p>
 
-    <p class="">
-      <Icon name="fa6-solid:feather-pointed" class={iconClass} aria-hidden="true" />
-      <a href="https://blog.aozaki.cc/" class="">My Blog</a>
+    <p>
+      <Icon name="fa6-solid:feather-pointed" />
+      <a href="https://blog.aozaki.cc/">My Blog</a>
       <span class="px-2" />
-      <Icon name="fa6-brands:twitter" class={iconClass} aria-hidden="true" />
-      <a href="https://310.im/x" target="_blank" rel="noopener noreferrer" class="">Twitter</a>
+      <Icon name="fa6-brands:twitter" />
+      <a href="https://310.im/x" target="_blank" rel="noopener noreferrer">Twitter</a>
       <span class="px-2" />
-      <Icon name="fa6-brands:mastodon" class={iconClass} aria-hidden="true" />
-      <a href="https://310.im/ms" target="_blank" rel="me noopener noreferrer" class="">Mastodon</a>
+      <Icon name="fa6-brands:mastodon" />
+      <a href="https://310.im/ms" target="_blank" rel="me noopener noreferrer">Mastodon</a>
       <span class="px-2" />
-      <Icon name="fa6-brands:github" class={iconClass} aria-hidden="true" />
-      <a href="https://310.im/gh" target="_blank" rel="noopener noreferrer" class="">Github</a>
+      <Icon name="fa6-brands:github" />
+      <a href="https://310.im/gh" target="_blank" rel="noopener noreferrer">Github</a>
     </p>
   </div>
 
@@ -78,11 +72,11 @@ const iconClass = 'inline-block h-[1em] align-[-0.125em] overflow-visible'
       md:mt-8
     "
     >
-      <Icon name="fa6-brands:discord" class={iconClass} aria-hidden="true" />
-      <a href="https://310.im/dc" target="_blank" rel="me noopener noreferrer" class="">Discord</a>
+      <Icon name="fa6-brands:discord" />
+      <a href="https://310.im/dc" target="_blank" rel="me noopener noreferrer">Discord</a>
       <span class="px-2" />
-      <Icon name="fa6-brands:telegram" class={iconClass} aria-hidden="true" />
-      <a href="https://310.im/tg" target="_blank" rel="me noopener noreferrer" class="">Telegram</a>
+      <Icon name="fa6-brands:telegram" />
+      <a href="https://310.im/tg" target="_blank" rel="me noopener noreferrer">Telegram</a>
     </p>
 
     <p class="
@@ -90,7 +84,7 @@ const iconClass = 'inline-block h-[1em] align-[-0.125em] overflow-visible'
       md:mt-8
     "
     >
-      <Icon name="fa6-solid:envelope" class={iconClass} aria-hidden="true" /> <a href="mailto:i@aozaki.cc">i#aozaki.cc</a>
+      <Icon name="fa6-solid:envelope" /> <a href="mailto:i@aozaki.cc">i#aozaki.cc</a>
     </p>
   </div>
 </main>

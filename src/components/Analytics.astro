@@ -1,0 +1,20 @@
+---
+// Load analytics after window.load so the extra TLS handshake and script download
+// never compete with first paint, LCP, or the load event.
+---
+
+<script is:inline>
+  (() => {
+    const load = () => {
+      const s = document.createElement('script')
+      s.src = 'https://sight.aozaki.cc/api/script.js'
+      s.dataset.siteId = '1211d1a9e1b3'
+      s.async = true
+      document.head.appendChild(s)
+    }
+    if (document.readyState === 'complete')
+      load()
+    else
+      window.addEventListener('load', load, { once: true })
+  })()
+</script>

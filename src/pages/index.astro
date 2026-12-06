@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets'
 
+import Analytics from '../components/Analytics.astro'
 import Footer from '../components/Footer.astro'
 import Main from '../components/Main.astro'
 
@@ -36,16 +37,14 @@ const canonicalUrl = 'https://aozaki.cc'
     <meta name="twitter:image" content={twitterCard} />
 
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="shortcut icon" href="/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="apple-touch-icon" href="/android-chrome-192x192.png" sizes="192x192" type="image/png" />
-    <link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png" />
 
     <Font cssVariable="--font-sans" preload />
-    <style>html { background-color: #111729 }</style>
-
-    <script defer src="https://sight.aozaki.cc/api/script.js" data-site-id="1211d1a9e1b3"></script>
+    <Analytics />
   </head>
   <body class="
     box-border flex min-h-dvh flex-col bg-[#111729] dotback2 tracking-tight
