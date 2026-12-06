@@ -1,5 +1,4 @@
 import tailwindcss from '@tailwindcss/vite'
-import icon from 'astro-icon'
 import { defineConfig, fontProviders } from 'astro/config'
 
 export default defineConfig({
@@ -17,9 +16,6 @@ export default defineConfig({
   // Astro 7 defaults to 'jsx', which drops line-break whitespace between
   // inline elements and glues the icons to their labels.
   compressHTML: true,
-  integrations: [
-    icon(),
-  ],
 
   fonts: [
     {
@@ -29,12 +25,12 @@ export default defineConfig({
       options: {
         variants: [
           {
-            src: ['@fontsource/overpass/files/overpass-latin-400-normal.woff2'],
+            src: ['./src/assets/fonts/overpass-400-subset.woff2'],
             weight: 400,
             style: 'normal',
           },
           {
-            src: ['@fontsource/overpass/files/overpass-latin-800-normal.woff2'],
+            src: ['./src/assets/fonts/overpass-800-subset.woff2'],
             weight: 800,
             style: 'normal',
           },

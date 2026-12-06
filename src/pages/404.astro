@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets'
 
+import Analytics from '../components/Analytics.astro'
 import Footer from '../components/Footer.astro'
 
 import '../styles/globals.css'
@@ -17,13 +18,12 @@ const site = 'Aozaki'
     <title>404 · {site}</title>
     <meta name="robots" content="noindex" />
 
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <Font cssVariable="--font-sans" preload />
-    <style>html { background-color: #111729 }</style>
-
-    <script defer src="https://sight.aozaki.cc/api/script.js" data-site-id="1211d1a9e1b3"></script>
+    <Analytics />
   </head>
   <body class="
     box-border flex min-h-dvh flex-col bg-[#111729] dotback2 tracking-tight
