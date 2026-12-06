@@ -14,6 +14,8 @@ const site = 'Aozaki'
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
 
     <title>404 · {site}</title>
     <meta name="robots" content="noindex" />
@@ -26,25 +28,45 @@ const site = 'Aozaki'
     <Analytics />
   </head>
   <body class="
-    box-border flex min-h-dvh flex-col bg-[#111729] dotback2 tracking-tight
-    antialiased
-    selection:bg-sky-600/20
-    md:tracking-normal
+    relative flex min-h-dvh flex-col bg-white text-neutral-900 antialiased
+    selection:bg-[#6fa8dc]/20
   "
   >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-0 gallery-grid"
+    />
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-0 gallery-veil"
+    />
     <main class="
-      container mx-auto flex max-w-3xl flex-1 flex-col items-center
-      justify-center px-6 text-center text-sm
-      md:text-base
+      relative z-10 mx-auto flex w-full max-w-xl flex-1 animate-enter flex-col
+      items-center justify-center px-6 py-16 text-center
     "
     >
       <h1 class="
-        mb-6 text-3xl font-bold text-zinc-200
-        md:mb-8 md:text-4xl
+        mb-4 text-4xl/tight font-bold tracking-[-0.03em] text-neutral-900
+        md:text-5xl/tight
       "
-      >[ 404 ]</h1>
-      <p class="mb-3">This page doesn't exist.</p>
-      <p><a href="/">Back to {site}</a></p>
+      >
+        <span class="text-[#d4a962]" aria-hidden="true">[</span> 404 <span
+          class="text-[#d4a962]"
+          aria-hidden="true"
+                                                                     >]</span>
+      </h1>
+      <p class="mb-6 text-base text-neutral-600">This page doesn't exist.</p>
+      <a
+        href="/"
+        class="
+          inline-flex items-center border-b border-[#d4a962] pb-0.5 text-base
+          text-neutral-900 transition-[color,border-color] duration-200
+          ease-snappy
+          hover:border-neutral-900
+        "
+      >
+        Back to {site}
+      </a>
     </main>
     <Footer />
   </body>

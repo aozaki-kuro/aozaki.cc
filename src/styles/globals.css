@@ -2,25 +2,40 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities) source('../');
 
+@theme inline {
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /*
   Skip tailwindcss/preflight.css (mostly form/table/list resets unused on this
   profile site) and keep only the minimal base rules this layout needs.
 */
 @layer base {
+  :root {
+    color-scheme: light;
+    --bg-page: #ffffff;
+    --ink-primary: #171717;
+    --ink-secondary: #525252;
+    --ink-muted: #737373;
+    --accent-gold: #d4a962;
+    --accent-sky: #6fa8dc;
+  }
+
   *,
   ::after,
   ::before {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    border: 0 solid var(--color-gray-200, currentColor);
+    border: 0 solid var(--color-neutral-200, currentColor);
   }
 
   html {
     line-height: 1.5;
     -webkit-text-size-adjust: 100%;
     font-family: var(--font-sans);
-    background-color: #111729;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
   }
 
   h1 {
@@ -35,11 +50,13 @@
   }
 
   a {
-    @apply border-b border-zinc-300/50 text-inherit no-underline transition-colors duration-100 hover:border-zinc-400/90;
+    color: inherit;
+    text-decoration: none;
   }
 
-  p {
-    @apply overflow-hidden leading-7 text-ellipsis text-zinc-300/90;
+  a:focus-visible {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 2px;
   }
 }
 
@@ -50,10 +67,59 @@
   overflow: visible;
 }
 
-@utility dotback2 {
-  background-image: radial-gradient(#e2c48d6c 1%, transparent 0), radial-gradient(#e2c48d6c 1%, transparent 0);
-  background-size: 80px 80px;
-  background-position:
-    0 0,
-    160px 160px;
+@utility avatar-frame {
+  box-shadow: 0 14px 34px -16px rgb(23 23 23 / 0.16);
+}
+
+/*
+  Pure-CSS architectural dashed grid inspired by blog.aozaki.cc's SquareLines,
+  rendered with a single 190-byte SVG tile and smooth fade instead of 100+ DOM nodes.
+*/
+@utility gallery-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M64 0H0V64' fill='none' stroke='%23cccccc' stroke-dasharray='4 4'/%3E%3C/svg%3E");
+  background-position: top center;
+  background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.95) 0%, rgb(0 0 0 / 0.6) 50%, transparent 94%);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.95) 0%, rgb(0 0 0 / 0.6) 50%, transparent 94%);
+}
+
+@utility gallery-veil {
+  background: radial-gradient(
+    ellipse 46% 52% at 50% 44%,
+    rgb(255 255 255 / 0.86) 0%,
+    rgb(255 255 255 / 0.35) 58%,
+    transparent 100%
+  );
+}
+
+@utility fade-divider {
+  height: 1px;
+  background-image: repeating-linear-gradient(to right, var(--color-neutral-300) 0 5px, transparent 5px 10px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-enter {
+  animation: enter-up 380ms var(--ease-snappy) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

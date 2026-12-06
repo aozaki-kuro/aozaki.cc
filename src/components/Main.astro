@@ -1,20 +1,66 @@
 ---
 import Icon from './Icon.astro'
+
+const primaryLinks = [
+  {
+name: 'My Blog',
+href: 'https://blog.aozaki.cc/',
+icon: 'fa6-solid:feather-pointed',
+external: false,
+rel: undefined,
+},
+  {
+name: 'Twitter',
+href: 'https://310.im/x',
+icon: 'fa6-brands:twitter',
+external: true,
+rel: 'noopener noreferrer',
+},
+  {
+name: 'Mastodon',
+href: 'https://310.im/ms',
+icon: 'fa6-brands:mastodon',
+external: true,
+rel: 'me noopener noreferrer',
+},
+  {
+name: 'GitHub',
+href: 'https://310.im/gh',
+icon: 'fa6-brands:github',
+external: true,
+rel: 'noopener noreferrer',
+},
+] as const
+
+const secondaryLinks = [
+  {
+name: 'Discord',
+href: 'https://310.im/dc',
+icon: 'fa6-brands:discord',
+rel: 'me noopener noreferrer',
+},
+  {
+name: 'Telegram',
+href: 'https://310.im/tg',
+icon: 'fa6-brands:telegram',
+rel: 'me noopener noreferrer',
+},
+] as const
 ---
 
 <main class="
-  container mx-auto flex max-w-3xl flex-1 flex-col items-center justify-center
-  px-6 text-center text-sm
-  md:text-base
+  relative z-10 mx-auto flex w-full max-w-xl flex-1 animate-enter flex-col
+  items-center justify-center px-6 py-16 text-center
+  md:py-20
 "
 >
   <div class="
-    mb-6
-    md:mb-10
+    mb-7
+    md:mb-8
   "
   >
     <img
-      class="rounded-full"
+      class="rounded-2xl border border-neutral-200 bg-neutral-50 avatar-frame"
       src="/images/avatar-240.webp"
       srcset="/images/avatar-120.webp 1x, /images/avatar-240.webp 2x"
       alt="Aozaki's avatar"
@@ -25,66 +71,161 @@ import Icon from './Icon.astro'
       decoding="async"
     />
   </div>
+
   <h1 class="
-    mb-6 text-3xl font-bold text-zinc-200
-    md:mb-8 md:text-4xl
+    mb-5 text-4xl/tight font-bold tracking-[-0.03em] text-neutral-900
+    md:text-5xl/tight
   "
-  >[ Aozaki ]</h1>
+  >
+    <span class="text-[#d4a962]" aria-hidden="true">[</span> Aozaki <span
+      class="text-[#d4a962]"
+      aria-hidden="true"
+                                                                    >]</span>
+  </h1>
 
-  <div>
+  <div class="
+    flex flex-col items-center gap-2.5 text-sm/relaxed text-neutral-600
+    sm:text-base/relaxed
+  "
+  >
     <p class="
-      mb-3 wrap-break-word
-      md:mb-8
+      flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1
+      sm:gap-x-2
     "
     >
-      <Icon name="fa6-solid:stethoscope" /> Doctor / <Icon name="fa6-solid:heart-pulse" />
-      Cardiologist / <Icon name="fa6-solid:graduation-cap" /> MD
+      <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+        <Icon name="fa6-solid:stethoscope" class="text-neutral-400" />
+        <span>Doctor</span>
+      </span>
+      <span class="text-neutral-300" aria-hidden="true">/</span>
+      <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+        <Icon name="fa6-solid:heart-pulse" class="text-neutral-400" />
+        <span>Cardiologist</span>
+      </span>
+      <span class="text-neutral-300" aria-hidden="true">/</span>
+      <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+        <Icon name="fa6-solid:graduation-cap" class="text-neutral-400" />
+        <span>MD</span>
+      </span>
     </p>
 
     <p class="
-      mb-3
-      md:mb-8
+      flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1
+      sm:gap-x-2
     "
     >
-      <Icon name="fa6-solid:camera-retro" /> Photographer /
-      <Icon name="fa6-solid:headphones-simple" /> Audiophile /
-      <Icon name="fa6-solid:film" /> Cinephile
-    </p>
-
-    <p>
-      <Icon name="fa6-solid:feather-pointed" />
-      <a href="https://blog.aozaki.cc/">My Blog</a>
-      <span class="px-2" />
-      <Icon name="fa6-brands:twitter" />
-      <a href="https://310.im/x" target="_blank" rel="noopener noreferrer">Twitter</a>
-      <span class="px-2" />
-      <Icon name="fa6-brands:mastodon" />
-      <a href="https://310.im/ms" target="_blank" rel="me noopener noreferrer">Mastodon</a>
-      <span class="px-2" />
-      <Icon name="fa6-brands:github" />
-      <a href="https://310.im/gh" target="_blank" rel="noopener noreferrer">Github</a>
+      <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+        <Icon name="fa6-solid:camera-retro" class="text-neutral-400" />
+        <span>Photographer</span>
+      </span>
+      <span class="text-neutral-300" aria-hidden="true">/</span>
+      <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+        <Icon name="fa6-solid:headphones-simple" class="text-neutral-400" />
+        <span>Audiophile</span>
+      </span>
+      <span class="text-neutral-300" aria-hidden="true">/</span>
+      <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+        <Icon name="fa6-solid:film" class="text-neutral-400" />
+        <span>Cinephile</span>
+      </span>
     </p>
   </div>
 
-  <div class="text-center">
-    <p class="
-      mt-3
-      md:mt-8
-    "
-    >
-      <Icon name="fa6-brands:discord" />
-      <a href="https://310.im/dc" target="_blank" rel="me noopener noreferrer">Discord</a>
-      <span class="px-2" />
-      <Icon name="fa6-brands:telegram" />
-      <a href="https://310.im/tg" target="_blank" rel="me noopener noreferrer">Telegram</a>
-    </p>
+  <div aria-hidden="true" class="my-8 fade-divider w-full max-w-md" />
 
-    <p class="
-      mt-3
-      md:mt-8
+  <nav
+    aria-label="Links"
+    class="
+      flex flex-col items-center gap-4 text-sm text-neutral-600
+      sm:text-base
+    "
+  >
+    <div class="
+      flex flex-wrap items-center justify-center gap-x-4 gap-y-3
+      sm:gap-x-6
     "
     >
-      <Icon name="fa6-solid:envelope" /> <a href="mailto:i@aozaki.cc">i#aozaki.cc</a>
-    </p>
-  </div>
+      {
+        primaryLinks.map(item => (
+          <a
+            href={item.href}
+            target={item.external ? '_blank' : undefined}
+            rel={item.rel}
+            class:list={[
+              `
+                group inline-flex items-center gap-1.5 border-b pb-0.5
+                transition-[color,border-color] duration-200 ease-snappy
+                hover:border-neutral-900 hover:text-neutral-900
+              `,
+              item.external
+                ? 'border-neutral-300/70'
+                : 'border-[#d4a962] text-neutral-900',
+            ]}
+          >
+            <Icon
+              name={item.icon}
+              class:list={[
+                'transition-colors duration-200 ease-snappy',
+                item.external
+                  ? `
+                    text-neutral-400
+                    group-hover:text-neutral-900
+                  `
+                  : 'text-[#c99a4e]',
+              ]}
+            />
+            <span>{item.name}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="
+      flex flex-wrap items-center justify-center gap-x-5 gap-y-3
+      sm:gap-x-6
+    "
+    >
+      {
+        secondaryLinks.map(item => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel={item.rel}
+            class="
+              group inline-flex items-center gap-1.5 border-b
+              border-neutral-300/70 pb-0.5 transition-[color,border-color]
+              duration-200 ease-snappy
+              hover:border-neutral-900 hover:text-neutral-900
+            "
+          >
+            <Icon
+              name={item.icon}
+              class="
+                text-neutral-400 transition-colors duration-200 ease-snappy
+                group-hover:text-neutral-900
+              "
+            />
+            <span>{item.name}</span>
+          </a>
+        ))
+      }
+      <a
+        href="mailto:i@aozaki.cc"
+        class="
+          group inline-flex items-center gap-1.5 border-b border-neutral-300/70
+          pb-0.5 transition-[color,border-color] duration-200 ease-snappy
+          hover:border-neutral-900 hover:text-neutral-900
+        "
+      >
+        <Icon
+          name="fa6-solid:envelope"
+          class="
+            text-neutral-400 transition-colors duration-200 ease-snappy
+            group-hover:text-neutral-900
+          "
+        />
+        <span>i#aozaki.cc</span>
+      </a>
+    </div>
+  </nav>
 </main>
