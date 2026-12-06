@@ -49,8 +49,8 @@ rel: 'me noopener noreferrer',
 ---
 
 <main class="
-  relative z-10 mx-auto flex w-full max-w-xl flex-1 animate-enter flex-col
-  items-center justify-center px-6 py-16 text-center
+  relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col items-center
+  justify-center px-6 py-16 text-center
   md:py-20
 "
 >
@@ -60,7 +60,7 @@ rel: 'me noopener noreferrer',
   "
   >
     <img
-      class="rounded-2xl border border-neutral-200 bg-neutral-50 avatar-frame"
+      class="rounded-2xl avatar-frame"
       src="/images/avatar-240.webp"
       srcset="/images/avatar-120.webp 1x, /images/avatar-240.webp 2x"
       alt="Aozaki's avatar"
@@ -73,18 +73,18 @@ rel: 'me noopener noreferrer',
   </div>
 
   <h1 class="
-    mb-5 text-4xl/tight font-bold tracking-[-0.03em] text-neutral-900
+    mb-5 text-4xl/tight font-bold tracking-[-0.03em] text-(--ink-primary)
     md:text-5xl/tight
   "
   >
-    <span class="text-[#d4a962]" aria-hidden="true">[</span> Aozaki <span
-      class="text-[#d4a962]"
+    <span class="text-(--accent-gold)" aria-hidden="true">[</span> Aozaki <span
+      class="text-(--accent-gold)"
       aria-hidden="true"
-                                                                    >]</span>
+                                                                          >]</span>
   </h1>
 
   <div class="
-    flex flex-col items-center gap-2.5 text-sm/relaxed text-neutral-600
+    flex flex-col items-center gap-2.5 text-sm/relaxed text-(--ink-secondary)
     sm:text-base/relaxed
   "
   >
@@ -94,17 +94,17 @@ rel: 'me noopener noreferrer',
     "
     >
       <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
-        <Icon name="fa6-solid:stethoscope" class="text-neutral-400" />
+        <Icon name="fa6-solid:stethoscope" class="text-(--ink-icon)" />
         <span>Doctor</span>
       </span>
-      <span class="text-neutral-300" aria-hidden="true">/</span>
+      <span class="text-(--line-subtle)" aria-hidden="true">/</span>
       <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
-        <Icon name="fa6-solid:heart-pulse" class="text-neutral-400" />
+        <Icon name="fa6-solid:heart-pulse" class="text-(--ink-icon)" />
         <span>Cardiologist</span>
       </span>
-      <span class="text-neutral-300" aria-hidden="true">/</span>
+      <span class="text-(--line-subtle)" aria-hidden="true">/</span>
       <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
-        <Icon name="fa6-solid:graduation-cap" class="text-neutral-400" />
+        <Icon name="fa6-solid:graduation-cap" class="text-(--ink-icon)" />
         <span>MD</span>
       </span>
     </p>
@@ -115,17 +115,17 @@ rel: 'me noopener noreferrer',
     "
     >
       <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
-        <Icon name="fa6-solid:camera-retro" class="text-neutral-400" />
+        <Icon name="fa6-solid:camera-retro" class="text-(--ink-icon)" />
         <span>Photographer</span>
       </span>
-      <span class="text-neutral-300" aria-hidden="true">/</span>
+      <span class="text-(--line-subtle)" aria-hidden="true">/</span>
       <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
-        <Icon name="fa6-solid:headphones-simple" class="text-neutral-400" />
+        <Icon name="fa6-solid:headphones-simple" class="text-(--ink-icon)" />
         <span>Audiophile</span>
       </span>
-      <span class="text-neutral-300" aria-hidden="true">/</span>
+      <span class="text-(--line-subtle)" aria-hidden="true">/</span>
       <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
-        <Icon name="fa6-solid:film" class="text-neutral-400" />
+        <Icon name="fa6-solid:film" class="text-(--ink-icon)" />
         <span>Cinephile</span>
       </span>
     </p>
@@ -136,7 +136,7 @@ rel: 'me noopener noreferrer',
   <nav
     aria-label="Links"
     class="
-      flex flex-col items-center gap-4 text-sm text-neutral-600
+      flex flex-col items-center gap-4 text-sm text-(--ink-secondary)
       sm:text-base
     "
   >
@@ -155,11 +155,11 @@ rel: 'me noopener noreferrer',
               `
                 group inline-flex items-center gap-1.5 border-b pb-0.5
                 transition-[color,border-color] duration-200 ease-snappy
-                hover:border-neutral-900 hover:text-neutral-900
+                hover:border-(--ink-primary) hover:text-(--ink-primary)
               `,
               item.external
-                ? 'border-neutral-300/70'
-                : 'border-[#d4a962] text-neutral-900',
+                ? 'border-(--line-subtle)'
+                : 'border-(--accent-gold) text-(--ink-primary)',
             ]}
           >
             <Icon
@@ -168,10 +168,10 @@ rel: 'me noopener noreferrer',
                 'transition-colors duration-200 ease-snappy',
                 item.external
                   ? `
-                    text-neutral-400
-                    group-hover:text-neutral-900
+                    text-(--ink-icon)
+                    group-hover:text-(--ink-primary)
                   `
-                  : 'text-[#c99a4e]',
+                  : 'text-(--accent-gold-ink)',
               ]}
             />
             <span>{item.name}</span>
@@ -193,16 +193,16 @@ rel: 'me noopener noreferrer',
             rel={item.rel}
             class="
               group inline-flex items-center gap-1.5 border-b
-              border-neutral-300/70 pb-0.5 transition-[color,border-color]
+              border-(--line-subtle) pb-0.5 transition-[color,border-color]
               duration-200 ease-snappy
-              hover:border-neutral-900 hover:text-neutral-900
+              hover:border-(--ink-primary) hover:text-(--ink-primary)
             "
           >
             <Icon
               name={item.icon}
               class="
-                text-neutral-400 transition-colors duration-200 ease-snappy
-                group-hover:text-neutral-900
+                text-(--ink-icon) transition-colors duration-200 ease-snappy
+                group-hover:text-(--ink-primary)
               "
             />
             <span>{item.name}</span>
@@ -212,16 +212,16 @@ rel: 'me noopener noreferrer',
       <a
         href="mailto:i@aozaki.cc"
         class="
-          group inline-flex items-center gap-1.5 border-b border-neutral-300/70
+          group inline-flex items-center gap-1.5 border-b border-(--line-subtle)
           pb-0.5 transition-[color,border-color] duration-200 ease-snappy
-          hover:border-neutral-900 hover:text-neutral-900
+          hover:border-(--ink-primary) hover:text-(--ink-primary)
         "
       >
         <Icon
           name="fa6-solid:envelope"
           class="
-            text-neutral-400 transition-colors duration-200 ease-snappy
-            group-hover:text-neutral-900
+            text-(--ink-icon) transition-colors duration-200 ease-snappy
+            group-hover:text-(--ink-primary)
           "
         />
         <span>i#aozaki.cc</span>
