@@ -1,28 +1,24 @@
-<div align=center>
-  <Link href="https://blog.aozaki.cc/" target="_blank" rel="noopener noreferrer"><img src="/public/logo/logo_dark.svg" alt="aozaki's blog" width="50%" height="50%" /></a>
+# aozaki.cc
 
-  <b>- <em>Yet Another Blog of Aozaki</em> -</b>
+Personal profile site for [Aozaki](https://aozaki.cc), built with a zero-framework Node static generator and deployed as a Cloudflare Worker.
 
-  <br>
-  <Link href="https://astro.build/" target="_blank" rel="noopener noreferrer"><img style="display: inline-block;" src="https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white" alt="Astro" /></a>
-  <Link href="https://tailwindcss.com/" target="_blank" rel="noopener noreferrer"><img style="display: inline-block;" src="https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=flat-square&logo=tailwind-css&logoColor=white" alt="tailwindcss" />  </a>
-  <Link href="https://www.typescriptlang.org/" target="_blank" rel="noopener noreferrer"><img style="display: inline-block;" src="https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white" alt="typescript" />  </a>
-  <Link href="https://pnpm.io/" target="_blank" rel="noopener noreferrer"><img style="display: inline-block;" src="https://img.shields.io/badge/pnpm-%236C78AF.svg?style=flat-square&logo=pnpm&logoColor=white" alt="pnpm" />  </a>
-</div>
+## Structure
 
----
+- `src/site.mjs` — profile metadata, bio tags, and link groups
+- `src/styles.css` — semantic stylesheet (inlined into HTML at build time)
+- `src/fonts/` — glyph-subsetted Overpass WOFF2 fonts
+- `scripts/build.mjs` — static HTML builder (inlines CSS and FontAwesome 6 SVGs from `@iconify-json/fa6-*`, hashes fonts, copies `public/`)
+- `public/` — static assets, Cloudflare `_headers`, `_redirects`, and `pubkey.txt`
 
-Based on [shuding/site](https://github.com/shuding/site)
+## Commands
 
-- Built with [Astro](https://astro.build/)
-- Re-written functions with TypeScript
-- Refactor CSS layout with [Tailwind CSS](https://tailwindcss.com/)
-<!-- - Deployed on [Cloudflare Pages](https://pages.cloudflare.com/) -->
+```bash
+pnpm build   # build static site to dist/
+pnpm dev     # build and serve locally via wrangler dev
+pnpm deploy  # build and deploy to Cloudflare Workers
+pnpm lint    # lint and format with ESLint
+```
 
----
+## License
 
-Code and framework released under [MIT License](https://github.com/aozaki-kuro/aozaki-next-blog/blob/master/LICENSE)
-
-Contents were release under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
-
-Photo / Porfolio _ALL RIGHTS RESERVED_.
+Code released under the MIT License. Personal content and photography all rights reserved.

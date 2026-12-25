@@ -1,46 +1,28 @@
 {
   "name": "aozaki.cc",
+  "type": "module",
   "private": true,
   "packageManager": "pnpm@12.16.1",
   "scripts": {
-    "build": "astro build",
-    "deploy": "astro build && wrangler deploy",
-    "dev": "astro dev",
+    "build": "node scripts/build.mjs",
+    "deploy": "pnpm build && wrangler deploy",
+    "dev": "pnpm build && wrangler dev",
     "hooks:install": "prek install",
-    "lint": "eslint --fix",
-    "prod": "astro build",
-    "start": "astro preview"
-  },
-  "dependencies": {
-    "@fontsource/overpass": "^5.3.0",
-    "@iconify-json/fa6-brands": "^1.2.6",
-    "@iconify-json/fa6-solid": "^1.2.4",
-    "astro-icon": "^1.2.0"
+    "lint": "eslint --fix"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
+    "@iconify-json/fa6-brands": "^1.2.6",
+    "@iconify-json/fa6-solid": "^1.2.4",
     "@j178/prek": "^0.5.7",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "^26.6.5",
-    "astro": "^7.4.2",
     "eslint": "^10.13.0",
-    "eslint-plugin-astro": "^3.2.1",
-    "eslint-plugin-better-tailwindcss": "^4.10.0",
     "eslint-plugin-format": "^2.0.1",
-    "globals": "^17.13.0",
     "lint-staged": "^17.6.0",
-    "postcss": "^8.5.32",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.1",
     "wrangler": "^4.154.0"
   },
   "lint-staged": {
-    "*.{js,mjs,cjs,jsx,ts,tsx}": [
-      "pnpm lint"
-    ],
-    "*.{json,css,md,mdx,jsonc}": [
-      "pnpm prettier --write"
+    "*.{js,mjs,cjs,css,json,jsonc,yaml,yml,html}": [
+      "eslint --fix"
     ]
   }
 }
